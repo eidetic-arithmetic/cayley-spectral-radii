@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript when using the paper or Lean development."
+title: "Cayley spectral radii"
+type: software
+authors:
+  - family-names: Gray
+    given-names: Jason
+  - family-names: Etz
+    given-names: Nick
+preferred-citation:
+  type: manuscript
+  title: "Spectral radii of Cayley graphs in every degree"
+  authors:
+    - family-names: Gray
+      given-names: Jason
+    - family-names: Etz
+      given-names: Nick
+  year: 2026

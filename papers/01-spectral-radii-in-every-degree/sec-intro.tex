@@ -1,0 +1,291 @@
+\section{The range of the spectral radius}\label{sec:range}
+
+How much can one change the return probabilities of a random walk by
+adding relations to a group? Consider a walk which chooses uniformly
+among $d$ distinct neighbours at each step. On the $d$-regular tree
+the exponential rate of return is $\tau_d=2\sqrt{d-1}/d$. On an
+infinite amenable Cayley graph it is one. We show that one can pass
+from the first extreme to the second through every intermediate
+value, keeping the degree and the types of the generators fixed.
+
+Already for $d=3$ there are two versions of the question. One can
+take three involutions, or one involution and a generator together
+with its inverse. In the first case the universal group is
+$C_2*C_2*C_2$, in the second $C_2*\mathbb Z$. In either case the
+graph before imposing further relations is the cubic tree. In both
+cases the full interval $[2\sqrt{2}/3,1]$ occurs among infinite
+residually finite quotients. There is no need to add a generator to
+adjust the return probability.
+
+\subsection{The interval theorem}
+Let $G$ be a group with a finite symmetric generating set $S$ of
+distinct nonidentity elements. We call $S$ a marking and count each
+involution once. Write $R_g f(x)=f(xg)$ on $\ell^2(G)$. For the
+uniform probability measure $\mu$ on $S$ the spectral radius is
+\[
+ \rho(G,S)=\left\|\frac1{|S|}\sum_{s\in S}R_s\right\|
+ =\lim_{n\to\infty}\mu^{*2n}(1)^{1/(2n)}.
+\]
+Even times accommodate bipartite graphs. The equality follows from
+the spectral theorem since the trace at the identity is faithful.
+A return corresponds to a word in the marking representing the identity.
+Thus imposing relations can only increase the radius.
+
+Bell, Liu and Mishna \cite[Question 4.2]{BLM} asked whether any
+real number at least $2\sqrt2$ is missing from the possible reciprocals
+of the radii of convergence of cogrowth series. Their series counts
+words without dividing by the number of choices at each step.
+For a symmetric marking of size $d$, the reciprocal is therefore
+$d\rho(G,S)$, the adjacency norm. This distinction affects the answer
+when the degree varies.
+
+Kassabov and Pak \cite[Theorems 1.1 and 1.2]{KP} proved that the
+set of radii has cardinality continuum for some fixed degrees and
+has no isolated points in any degree at least three. A Cantor set
+has both properties and can omit almost every point of its convex
+hull. Even density would leave the problem of attaining a prescribed
+limit. In Open Problem 7.1 they asked whether the union over all
+degrees is $(0,1]$, recording that they disagreed about the likely
+answer. The following theorem gives the range separately for each
+type of marking.
+
+Write $\WP$ for the set of words representing the identity. We use
+$\degT x$ for the least Turing degree that computes rational
+approximations to $x$ to any prescribed accuracy. The convention is
+explained in Section~\ref{sec:degrees}.
+
+\begin{theorem}\label{t:range}
+Let $a,b\ge0$ be integers with $d=a+2b\ge2$. For markings
+with $a$ involutions and $b$ inverse pairs of noninvolutions,
+even on infinite residually finite groups, the range is
+\[
+                  [2\sqrt{d-1}/d,1].
+\]
+Every value $x$ occurs with $\degT\WP=\degT x$.
+For $d\ge3$ and $2\sqrt{d-1}/d<x\le1$, every Turing degree
+computing $x$ can be prescribed as the degree of the word problem.
+There are continuum many abstract isomorphism types at each such $x$.
+\end{theorem}
+
+For the unnormalized range see Corollary~\ref{c:cogrowth} below.
+Since $\tau_d\to0$, the union in the question of Kassabov and Pak
+is $(0,1]$. The degree prescription has a qualification at the tree endpoint.
+The universal group already realizes this endpoint with decidable
+word problem. Our coding argument requires an interval of positive
+width below the prescribed value.
+
+\subsection{The obstruction to interpolation}
+Suppose $G$ maps onto $B$ and their radii differ. One might try
+to find a proper intermediate radius, repeat on both sides, and
+pass to limits. There are two difficulties. First, strict cuts can
+accumulate at an interior point while leaving a whole interval
+untouched. Second, the two directions of approximation behave
+differently. Along a chain of increasing kernels every return in
+the union quotient appears at a finite stage. Along a chain of
+decreasing kernels, returns of any fixed length eventually stabilize
+but the lengths that determine the norm may escape to infinity.
+For instance, finite quotients of a nonabelian free group can agree
+with its tree on arbitrarily large balls. Their radii are all one.
+
+Our construction gives a finite chain with arbitrarily small gaps
+between consecutive radii. We can repeat the construction between
+any two consecutive terms. We then approach each desired value from
+below, where stabilization of returns suffices.
+
+\subsection{Almost invariant factors and their diagonal image}
+Let $\V$ consist of the finitely generated groups with a finite-index
+subgroup embedding in a finite direct product of free groups.
+The free ranks may be taken finite. The class is closed under
+finitely generated subgroups, finite products and finite extensions.
+For quotient maps $\pi_i:G\to P_i$ write
+\[
+ \bigvee_i P_i=\operatorname{im}\bigl(G\longrightarrow
+                 \textstyle\prod_i P_i\bigr)
+       \simeq G/\bigcap_i\ker\pi_i .
+\]
+The maps from $G$ are part of the data. The same word is read in
+every coordinate. A finite list here may contain infinite groups.
+
+\begin{theorem}\label{t:diagonal}
+For $G\in\V$ with a fixed finite symmetric generating set $S$
+there are finite lists of quotients in $\V$, indexed by $j$,
+with the following two properties.
+\begin{enumerate}
+\item In each individual quotient, allowing an ambient regular
+representation, one can choose a unit vector so that the
+maximum displacement over $s\in S$ tends to zero as $j\to\infty$,
+uniformly over the quotients in the $j$th list.
+\item For the diagonal images $Q_j$ the regular representations
+converge strongly to the regular representation of $G$. That is,
+for every fixed finite matrix $P$ over $\C G$,
+$\|P_{Q_j}\|\to\|P\|$. The quotient maps are eventually injective
+on each fixed ball.
+\end{enumerate}
+\end{theorem}
+
+For a nonamenable source the two conclusions pull in opposite
+directions. Each individual quotient has walk radius close to one.
+Taken together the quotients recover the smaller radius of the
+source. The point is that a different quotient can detect each
+part of a large sphere of words. None has to detect the whole sphere.
+
+Here is how this yields interpolation. Start with $B$ and append
+the quotients in one list, one at a time, by taking diagonal images.
+With the walk on $G$ projected to all groups in sight, we will prove
+\[
+  0\le \rho(B)-\rho(B\vee P)\le 1-\rho(P).
+\]
+The first conclusion of Theorem~\ref{t:diagonal} makes every step
+small. The last group maps onto the diagonal image of the entire
+list, so the second conclusion brings us arbitrarily close to
+$\rho(G)$. This is the only place in the interpolation argument
+where we need strong convergence. The scalar walk suffices there.
+
+\subsection{A relative interval theorem}
+An arrow $G\to B$ denotes a marked epimorphism. An intermediate
+quotient is a factorization $G\to C\to B$ of that arrow. Fix a
+symmetric probability measure of finite generating support on $G$
+and push it forward throughout, adding weights of coincident steps
+and retaining any mass at the identity. Write $\rho(G)$ for its
+reduced operator norm and use the same convention on quotients.
+
+\begin{theorem}\label{t:relative}
+Let $G\to B$ be an arrow in $\V$, and put $x_0=\rho(G)$,
+$x_1=\rho(B)$, $w=x_1-x_0>0$.
+\begin{enumerate}
+\item There is an intermediate $C\in\V$ with
+\[
+          x_0+w/3 < \rho(C) < x_0+2w/3 .
+\]
+The map $G\to C$ can be injective on any given finite set.
+\item There is a chain of intermediate quotients realizing
+the entire closed interval in order.
+\item Separately, every value can be realized by a residually
+finite intermediate quotient. For rational weights its word
+problem can have the degree of the value, or any degree computing
+the value if the latter is strictly above $x_0$.
+\end{enumerate}
+All these quotients preserve every subgroup on which $G\to B$
+is injective. The limit groups need not be in $\V$.
+\end{theorem}
+
+\subsection{The cogrowth question}
+Bell, Liu and Mishna \cite[Introduction and Question 4.2]{BLM}
+suspected that every value at least $2\sqrt2$ might occur, while
+noting the lack of evidence. There is exactly one gap in this range.
+
+\begin{corollary}\label{c:cogrowth}
+Let $R(G,S)$ be the radius of convergence of
+$\sum_{n\ge0}c_nz^n$, where $c_n$ counts length-$n$ words in a
+finite symmetric generating set $S$ of $G$ representing the identity.
+As $(G,S)$ varies, the set of values of $R(G,S)^{-1}$ in
+$[2\sqrt2,\infty)$ is precisely
+\[
+             [2\sqrt2,3]\ \cup\ [2\sqrt3,\infty).
+\]
+Every such value occurs on an infinite residually finite group.
+\end{corollary}
+\begin{proof}
+Write $d=|S|$. For $d>0$, $c_n=d^n\mu^{*n}(1)$.
+The operator norm bounds $c_n$ by $(d\rho(G,S))^n$, and the
+even return formula gives equality in the limit of the even roots.
+Thus $R(G,S)^{-1}=d\rho(G,S)$ by Cauchy--Hadamard.
+
+The gap follows from elementary bounds alone. For $d\le3$ the
+adjacency norm is at most three. For $d\ge4$ the tree lower bound
+gives $2\sqrt{d-1}\ge2\sqrt3$ when $1\notin S$. If $1\in S$,
+remove it and add one to the resulting adjacency norm. This is
+valid since the top of the spectrum equals the norm for a symmetric
+operator with nonnegative entries. The lower bound is then
+$1+2\sqrt{d-2}>2\sqrt3$.
+
+To fill the remaining values, take markings without the identity.
+Theorem~\ref{t:range} gives the whole interval
+$I_d=[2\sqrt{d-1},d]$ for each $d\ge3$.
+Now $I_3=[2\sqrt2,3]$, while $I_d$ meets $I_{d+1}$ for
+every $d\ge4$ since $2\sqrt d\le d$. Their right endpoints
+tend to infinity.
+\end{proof}
+
+\subsection{Relation to earlier work}
+Kesten's criterion \cite{Kesten} identifies the upper endpoint with
+amenability. In the language of cogrowth one counts freely reduced
+words in the kernel of a presentation rather than all returns
+\cite{Cohen}. Our argument also passes through reduced words, but
+it needs an estimate for arbitrary coefficients on a ball. Counting
+only the words that return to the identity would lose that information.
+
+Diagonal products have been used to prescribe random walk invariants,
+for instance by Brieussel and Zheng \cite{BZ}, and play a central
+role in Kassabov and Pak \cite{KP}. Here the size of each change is
+controlled by an almost invariant vector for a single factor. To
+control the total change we use a version of the cancellation
+argument in Haagerup's inequality \cite{Haa}. In a free product of
+finite groups, two syllables can merge without cancelling. We arrange
+that the resulting loss in the estimate is governed by the number
+of possibilities for one short block of the original word.
+
+Ozawa \cite[Proposition D]{Ozawa} proves that convergence of marked
+groups with a common modulus of uniform exactness implies strong
+convergence. Two families must be distinguished here. For a nonabelian
+free source, the individual factors in our lists cannot all share
+such a modulus. Indeed, one factor in each list is a finite quotient
+injective on a growing ball. These factors converge locally to the free
+group, but their walk norms are one. Proposition D would force those
+norms to converge to the strictly smaller tree value.
+
+For the diagonal images themselves we do not know whether a common
+modulus exists. Their embeddings use potentially unbounded numbers of
+coordinates and indices, so the closure properties in
+\cite[Corollary C]{Ozawa} alone give no such estimate here.
+Our argument proves strong convergence directly. Even a common modulus
+for the diagonal images would leave the construction of the individual
+almost invariant factors to be explained.
+
+Bodart and Osin \cite{BO} construct finitely presented groups with
+transcendental spectral radius, as well as an example with decidable
+word problem. We prescribe the radius itself. Our limiting groups
+need not have finite presentations. Indeed there are only countably
+many finite presentations with finite markings.
+
+\subsection{The scalar argument in outline}
+For the interval theorem one can follow a single symmetric walk
+$\mu$. Fix $G\to B$ and let $Q$ be a diagonal image of $G$.
+The key estimate on a ball of radius $R$ is
+$\|f_Q\|_Q\le D_R\|f\|_2$, with $\log D_R=o(R)$ along the
+chosen sequence of balls. Taking $f=\mu^{*R}$ gives
+\[
+ \rho(G)^R\le \rho(Q)^R
+ \le D_R\|\mu^{*R}\|_2\le D_R\rho(G)^R.
+\]
+Here the last inequality tests the original operator on the unit
+mass at the identity. Taking roots recovers the source radius.
+This explains why even an exponential loss in the length of
+\emph{one block} is affordable if its relative length tends to zero.
+
+Read the factors of $Q$ one by one, starting at $B$. Near invariance
+bounds each drop, and the displayed estimate bounds the final distance
+to $\rho(G)$. Thus some intermediate term lies in the middle third.
+Repeat on both new intervals. For a prescribed $x$, take the union
+of the kernels at the resulting cuts of radius at most $x$. Every
+fixed return in the union occurs at some cut. This last observation
+converts approximation into exact realization.
+
+\paragraph{Plan of proof.}
+Sections~\ref{sec:norm} and~\ref{sec:blocks} give the estimate for
+one part of a free sphere. Section~\ref{sec:strong} assembles these
+estimates and proves Theorem~\ref{t:diagonal}.
+Sections~\ref{sec:cuts} and~\ref{sec:degrees} prove
+Theorem~\ref{t:relative}. Section~\ref{sec:markings} specializes
+it to the universal markings and to a prescribed finite subgroup
+in a cubic graph.
+
+\subsection{Provenance statement}
+Jason Gray and Nick Etz directed the research and take responsibility
+for the content of this paper. Under their direction, Astra (OpenAI)
+developed the proof strategy and the mathematical arguments and
+drafted the original manuscript. Codex (OpenAI) contributed to the
+reconstruction of the proofs, the literature review, the Lean~4
+formalization and the revision of the manuscript.
+Section~\ref{sec:verify} describes what was checked.
+The source, formal proofs and finite tests are provided in the accompanying repository~\cite{Lean}.

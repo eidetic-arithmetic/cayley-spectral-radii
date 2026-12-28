@@ -1,0 +1,777 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Auditing the Cayley spectral interval in every degree},
+ pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\WP}{\operatorname{WP}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\setlength{\emergencystretch}{2em}
+\title{Auditing the Cayley spectral interval in every degree}
+\author{Jason Gray \quad and \quad Nick Etz\thanks{Eidetic Arithmetic.
+The audited manuscript acknowledges assistance by OpenAI Astra.
+This reconstruction and the accompanying Lean work used OpenAI Codex
+and parallel proof and literature readers.}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We verify the interval, the prescribed marking, residual finiteness
+and the word-problem degree assertions of the 28 December draft.
+We give a second counting argument for the one-merge bound, specify
+the order of the limits, and prove a return estimate without spectral
+measures. We identify the role of finite-index data and check the
+finite-window statement independently. The accompanying Lean package
+proves the main theorem, including both oracle reductions, the
+relative results and the exact interval for a translated window.
+\end{abstract}
+
+\section{Conclusions and scope}
+Use the exact \href{https://github.com/eidetic-arithmetic/multiple-reachability-and-markov-thresholds/tree/f2446ae18907f4bf064f3153e08ef8e147c8d025/research-drafts/cayley-all-degrees-2026-12-28}{public source}
+at \texttt{f2446ae1}, corresponding to source revision \texttt{bbbd5cd34}.
+Line numbers refer to that TeX. We found no counterexample
+or missing mathematical hypothesis affecting the conclusions. We take
+a window to have positive length and a degree of a real to use its
+least oracle degree for computing a fast rational name.
+
+\begin{theorem}[Lines 57--68]
+For nonnegative integers $a,b$ with $d=a+2b\ge2$, the set of reduced
+norms of the uniform walk with $a$ distinct involutions and $b$
+disjoint pairs of mutually inverse noninvolutions, generating and
+excluding the identity, is
+\[
+             [\tau_d,1],\qquad \tau_d=2\sqrt{d-1}/d .
+\]
+Every value $x$ has an infinite residually finite realization with
+$\deg_T\WP=\deg_T x$. If $x>\tau_d$ then each degree computing $x$
+occurs, and there are continuum many abstract group types at $x$.
+\end{theorem}
+
+Here is the relative version we will prove. Let $\V$ consist of
+finitely generated groups with a finite-index subgroup embedding in a finite
+product of free groups. Fix a marked epimorphism $G\to B$ in $\V$,
+and on $G$ a symmetric finite probability law with generating support.
+Retain weights on every image, including loops and coincidences.
+Write $x_0=\rho(G)<x_1=\rho(B)$, $w=x_1-x_0$.
+There is a quotient strictly in the middle third in $\V$, whose map
+from $G$ is injective on any one prescribed finite subset.
+There is one ordered chain over the whole interval. Separately each
+value is attained residually finitely, with the preceding degree
+assertions for rational weights, using $x_0$ as lower endpoint.
+Every intermediate kernel lies inside the kernel of $G\to B$.
+This preserves any subgroup on which that map is faithful. We need
+neither membership of all limits in $\V$ nor a uniform algorithm from
+arbitrary presentations.
+
+\section{Three norm facts and a counting proof}
+For $R_g u(h)=u(hg)$ we have $R_gR_l=R_{gl}$.
+For a finite sum $f$ write $T_f=\sum f(g)R_g$.
+Restriction to a subgroup containing its support preserves the norm
+by the decomposition into left cosets. Absolute values of the
+coefficients dominate the norm, by testing against two absolute-value
+vectors. For a quotient $p$ and nonnegative coefficients,
+replace the two tests on each fiber by their Euclidean lengths.
+The map $h\mapsto hg$ bijects the fibers over $z$ and $zp(g)$.
+Cauchy--Schwarz on each fiber proves
+$\norm{T_f}\le\norm{T_{p_* f}}$. For finite kernel the reverse bound
+follows by lifting both tests constantly with multiplier
+$|\ker p|^{-1/2}$. General complex coefficients require taking
+absolute values \emph{before} summing on fibers for this upper bound.
+
+For symmetric nonnegative coefficients, taking absolute values in a
+quadratic test gives a nonnegative test of at least the absolute score.
+Finite unit tests suffice by density. In a diagonal image $B\vee P$ of
+a common group in $B\times P$, test the full product by tensors of
+near maximizers. Each step contributes $uv\ge u+v-1$, for
+$u,v\in[0,1]$. Thus
+\begin{equation}\label{mesh}
+ 0\le\rho(B)-\rho(B\vee P)\le1-\rho(P).
+\end{equation}
+The same proof accepts an ambient regular test in the second slot.
+
+For a symmetric walk $T$ we have
+\begin{equation}\label{return}
+ \norm T=\sup_{n\ge1}\mu^{*2n}(1)^{1/(2n)}.
+\end{equation}
+Indeed every term is at most $\norm T$. For a finite unit test $u$,
+iterate Cauchy--Schwarz to obtain
+$|\langle u,Tu\rangle|^{2^j}\le\langle u,T^{2^j}u\rangle$.
+For $j\ge1$ each entry of the latter power has absolute value at
+most its constant diagonal, by splitting it into two equal powers
+and taking column norms. Thus the right side is at most
+$\norm u_1^2\mu^{*2^j}(1)$, where $\norm u_1$ is the
+$\ell^1$ norm. Take roots before optimizing $u$. Period two causes
+no problem.
+
+\begin{lemma}[The one-merge estimate, lines 154--194]
+On a free product let $f$ have finite support on words of syllable
+length $k$, with at most $M$ distinct tagged syllables at each
+position. Then
+$\norm{T_f}\le(k+1+k\sqrt M)\norm f_2$.
+\end{lemma}
+\begin{proof}
+By inversion and adjunction it suffices to bound
+$\sum_{w,v}|f(w)|g(v)h(wv)$ for nonnegative finite tests.
+Partition the pairs by the number $c$ of full cancellations and
+whether the next two syllables merge without vanishing. This
+exhausts all pairs, including empty residual factors. In one part,
+write $S_w$ for the admissible inputs $v$, $U_w=wS_w$.
+Put $G_w=\sum_{S_w}g^2$ and $H_w=\sum_{U_w}h^2$. Cauchy--Schwarz
+first for fixed $w$, then over $w$, bounds the part by
+$\norm f_2(\sum_w G_wH_w)^{1/2}$.
+For \emph{independent} $v\in S_w$ and $t\in U_w$, the first $c$
+syllables of $v$ determine the tail of $w$ in reverse inverse order.
+The first $k-c$ syllables of $t$ determine the rest in the exact
+case. In the merge case only $k-c-1$ of those syllables are used,
+leaving one position with at most $M$ choices. Thus each $g(v)^2h(t)^2$
+is counted at most once or $M$ times respectively. Summing the $k+1$
+and $k$ bounds proves the claim. The sliced matrix calculation of the
+draft gives the same estimate since $b\mapsto ab$ is injective for
+fixed $a$. Holding both boundary syllables free without this step
+would not justify the constant.
+\end{proof}
+For a free group count letters instead. There is no partial merge,
+so a sphere of length $j$ costs $j+1$. Cauchy--Schwarz across spheres
+gives at most $(m+1)^{3/2}$ on a ball of radius $m$.
+
+\section{A finite test for each part of a sphere}
+\paragraph{Separating prefixes (lines 211--238).}
+Embed $F_r$ in $\mathrm{SL}_2(\Z)$ using the two unipotent shears
+of size three. A nonzero power of the upper shear sends the closed
+vertical cone $|x|\le |y|$ minus zero to the open horizontal cone,
+since $|x+3hy|\ge2|y|$ for integral $h\ne0$. The lower shear
+interchanges the roles. Apply alternating nonzero powers, rightmost
+first, to $(1,1)$ to see that no nonempty reduced word is the
+identity. The conjugates $U^iVU^{-i}$ for distinct $i$ freely generate,
+since consecutive equal indices can be grouped to leave nonzero
+intervening powers of $U$ and nonzero powers of $V$.
+
+Let $H\ge2$ bound the maximum absolute row sum of the chosen signed
+matrices. Distinct prefixes of a reduced word of length $n\ge1$ are
+distinct group elements. Choose one nonzero integer entry difference
+per pair and multiply them to form $D$. Then
+\[
+ 1\le |D|\le(2H^n)^{n(n+1)/2}.
+\]
+Every $\binom Nj$ divides $\operatorname{lcm}(1,\ldots,N)$ because
+the valuation of a factorial counts multiples of each prime power
+and each difference of three floors here is zero or one. Hence the
+lcm is at least $2^N/(N+1)$. Choose $N=C_r(n+1)^3$ so this exceeds
+$|D|$ for every $n$ (increase the integer constant for small $n$).
+Some $2\le m\le N$ fails to divide $D$, hence fails to divide
+\emph{each} selected difference. The implication used is that a
+single zero residue would make the product zero even in a ring with
+zero divisors. There is no primality condition. For separating the
+entire ball take instead any modulus above $2H^n$. Growth of this
+second modulus will have no cost in the estimate.
+
+\paragraph{Records.}
+Fix $k,L\ge2$. For $n\ge(k-1)L+k$ cut the word as
+$v_1d_1v_2\cdots d_{k-1}v_k$ with the $d_i$ of length $L$ and
+the $v_i$ of fixed positive lengths differing by at most one.
+For definiteness put the longer blocks first. Record the least
+separating modulus, the entire connectors, and the prefix matrices
+at both ends of every block. With $B=C_r(n+1)^3$, the count is at most
+\[
+       (2r)^{(k-1)L}\sum_{m=2}^B m^{8k}
+          \le (2r)^{(k-1)L} B^{8k+1}.
+\]
+The $m^4$ in line 268 counts one matrix. This polynomial bound is
+for fixed $r,k,L$ and contains no count of the internal paths.
+Choosing a separate coordinate for every word would lose the bound.
+
+\paragraph{No collisions at the joins (lines 272--298).}
+For one nonempty record put the union of its block paths in separate
+copies of the finite matrix image, from the specified starts. Include
+formal inverse edges and regard the signed letters as distinct colors
+even when two matrix generators happen to coincide. Each color inside
+a copy has at most one outgoing edge at any vertex. Each individual
+path is simple since its vertices are distinct prefix residues.
+All paths share the same two distinct endpoints in that copy.
+Consequently \emph{no} path has either endpoint in its interior,
+although interior vertices on different paths can coincide. At the
+start the occupied outgoing colors are exactly the possible first
+letters, all different from the inverse of the incoming connector's
+last letter. At the end the corresponding colors are inverses of
+last letters, all different from the next connector's first letter.
+Place the fixed connectors on disjoint fresh interiors. Their internal
+condition is exactly absence of adjacent inverse letters. Incoming
+uniqueness follows by reversing colors. This also treats a one-edge
+block, a missing first or last connector, and two consecutive
+occurrences of the same signed letter.
+
+For each positive letter with partial bijection $p$, put $p^{-1}$ on
+the twin copy. Wherever the appropriate map is undefined, send that
+vertex to its twin. A target on the original side has a preimage
+there precisely when it belongs to $\operatorname{ran}p$, otherwise
+its preimage is its twin. Interchange domain and range on the second
+side. These are permutations and have kept every prescribed edge.
+Arbitrary completion could join distant parts and spoil the test.
+
+\paragraph{Labels and a common stabilizer (lines 300--328).}
+For a right action on the completed set $X$, take the group of pairs
+$(\sigma,c)$, with $\sigma$ a permutation and $c:X\to J$, acting
+on $X\times J$ by $(x,h)\mapsto(x\sigma,hc(x))$.
+Successive actions give $c(x,uv)=c(x,u)c(xu,v)$, hence reverse
+labels are inverse. Let $J=*_{i=1}^k L_i$ for separate copies of the
+large ball-separating finite image. Label the original block edges
+in copy $i$ with the corresponding generator in $L_i$. Everything
+else, including the reversed copy, has identity labels. This specifies
+the images of the free generators, hence a homomorphism. Write $P$
+for the image.
+
+Every word in the record takes the same vertex $x$ to the same $y$
+with label $b(w)=\bar v_1\cdots\bar v_k$. The factors are distinct,
+each syllable is nontrivial, and normal form and the fixed connectors
+recover $w$ from $b(w)$. In particular the image in $P$ separates
+the support. Fix one $w_0$ in this class. On multiplying on the
+right by $R_{w_0^{-1}}$, all terms lie in the stabilizer of $x$.
+There evaluation is a homomorphism, with values
+$b(w)b(w_0)^{-1}$. Take absolute values, project to its image,
+use the coset principle in $J$, then multiply by $R_{b(w_0)}$.
+The estimate of the preceding section applies to the original
+$k$ syllables, with unchanged coefficient $\ell^2$ norm and
+$M\le(2r)^{\lceil n/k\rceil}$. Applying that estimate directly to
+the translated strings would fail since their lengths can vary.
+
+\paragraph{Near invariance (lines 330--359).}
+Assign $\xi_z=|L_i|^{-1/2}1_{L_i}$ on block $i$ including unused
+vertices. On each bridge interpolate the endpoint vectors linearly
+at $j/L$ and normalize. Copy the assignment to twins.
+The endpoint inner product is nonnegative, so interpolants have
+norm at least $1/\sqrt2$ and adjacent unnormalized distance at
+most $\sqrt2/L$. Inserting an intermediate vector with the other
+denominator proves the $2/a$ Lipschitz bound for normalization above
+norm $a$, hence the normalized distance is at most $4/L$.
+
+With counting measure on the whole wreath product write
+\[
+ \Xi(g)=|\Sym(X)|^{-1/2}\prod_{z\in X}\xi_{zg}(c(z,g)).
+\]
+For fixed permutation the labels are independent summation indices.
+The sum of squares over them is $1/|\Sym(X)|$, giving norm one.
+In the mixed sum with $gs$, the second argument at $z$ is
+$c(z,g)c(zg,s)$. First sum on $c(z,g)$, then reindex $u=zg$.
+The expression independent of the permutation is
+\[
+       \langle\Xi,R_s\Xi\rangle
+       =\prod_{u\in X}\langle\xi_u,R_{c(u,s)}\xi_{us}\rangle .
+\]
+Indexing by the starting vertex in both occurrences would lose
+this identity. The factors lie in $[0,1]$. Original block labels
+preserve their subgroup indicators, and every nonbridge identity
+edge joins equal vectors. Each bridge step in either direction costs
+at most $8/L^2$ in deficit. Counting both copies, at most $2(k-1)L$
+such edges can carry one specified positive letter. Since
+$1-\prod a_i\le\sum(1-a_i)$, the total is at most $16(k-1)/L$.
+Inverse letters have the same displacement. The test need not have
+support in $P$ itself. The coset norm principle justifies every
+use in an ambient group.
+
+\section{Diagonal images and strong convergence}
+\paragraph{Structural closure (lines 399--424).}
+Intersect finite-index subgroups with a given finitely generated
+subgroup, take products for direct products, and multiply indices for
+finite extensions. These operations give the asserted closure of
+$\V$. Finite-index subgroups of finitely generated groups are
+finitely generated by the finite Schreier rewriting set. The finitely
+many coordinates of its generators use only finitely many basis letters.
+One common free group $F_r$, $r\ge2$, therefore suffices, adding
+a trivial coordinate if needed.
+
+Given an embedding $\pi:H\to F_r^\ell$ on a subgroup of finite index,
+write $u_x$ for representatives of $H\backslash G$, with $u_H=1$.
+The labels $\pi(u_x g u_{xg}^{-1})$ satisfy the cocycle identity by
+inserting $u_{xg}^{-1}u_{xg}$. An element in the kernel belongs to
+$H$ by the permutation and is trivial by the label there.
+Flattening pairs of indices gives
+$G\hookrightarrow F_r^q\rtimes\Sym(q)$ with $q=\ell[G:H]$.
+Conversely the kernel of the permutation embeds in the base.
+Nested permutation extensions flatten by acting first on blocks
+then on their individual slots, labelling each slot at its source.
+
+For $J=*L_i$ use the right action on $Y=\prod L_i$. Label an
+$a\in L_i$ at $y$ by $e_{y,i}e_{ya,i}^{-1}$ in the free group on
+the displayed symbols. Multiplication within a factor telescopes.
+In a reduced product there is no cancellation within a syllable
+since $ya\ne y$, nor across adjacent distinct factors. This proves
+injectivity, even on evaluating a nonidentity element at a single
+starting point. On the kernel of the finite permutation action such
+evaluation is a homomorphism. This supplies effective embeddings for
+all the class groups and every subsequent product. Reducing all
+free coordinates in one ball-separating finite image while keeping
+the permutation separates any finite set. In particular every
+group in $\V$ is residually finite.
+
+\paragraph{Uniform ball bound (lines 363--397).}
+For fixed $r,k,L$ take the finite list of all record quotients for
+eligible lengths $\le N$ and one finite image separating the ball.
+The extra factor admits a constant unit test. Denote the diagonal
+image by $T_N$. Split any $f$ supported in the ball into record
+pieces, retaining the small lengths separately. From $T_N$ project
+each piece with absolute coefficients to its own class quotient.
+The short lengths have fixed total support size bounded in terms of
+$r,k,L$, so the $\ell^1$ estimate suffices. Sum the piece bounds,
+using $\norm{f_{\rm piece}}_2\le\norm f_2$ and absorbing the
+rounding factor $(2r)^{1/2}$ into the constant. This gives
+\[
+ \norm{T_{f_{T_N}}}\le D_N\norm f_2,\qquad
+ D_N=C(N+1)^A(2r)^{N/(2k)}.
+\]
+Here $C,A$ may depend strongly on $r,k,L$. The list is finite.
+Its groups can be infinite. If all groups on a list were finite
+then the diagonal walk would have a constant unit eigenvector.
+
+On a Cartesian power split the source coefficient array into slices
+$f_g$ by its first coordinate, and let $A_g$ be the convolution of
+the pushed remaining slice. For a Hilbert-valued vector $\xi$ on
+$T_N$ put $u(t)=\norm{\xi(t)}$. The output at $t$ has norm bounded by
+$\sum_g\norm{A_g}u(t\bar g)$. Apply the scalar bound to the
+\emph{source} function $g\mapsto\norm{A_g}$. The result is bounded by
+$D_N(\sum_g\norm{A_g}^2)^{1/2}\norm\xi_2$. Induction gives
+$D_N^q\norm f_2$ for the operator norm. No independence or abstract
+tensor stability of strongly convergent sequences enters here.
+
+\paragraph{Finite extensions and matrices (lines 426--487).}
+Fix the embedding of $G$ just constructed. Let $K\ge1$ bound the
+coordinate lengths of its marked steps. Project all $q$ coordinates
+by the same member of the list and retain the permutation.
+A generator has displacement at most $\sqrt{32(k-1)/L}$ in a single
+free slot, so any coordinate word of a marked step costs at most
+$K$ times this. The outer wreath product vector uses identical
+vectors in the $q$ slots and a normalized constant on permutations.
+By the score calculation its displacement is at most
+$K\sqrt{32q(k-1)/L}$. This estimate is simultaneous for every member
+of the list and every marked step.
+
+The diagonal $Q$ of all the resulting images of $G$ identifies
+with its image in $T_N^q\rtimes\Sym(q)$ by equality of the common
+permutation and all projected labels. It separates the ball of radius
+$R=\lfloor N/K\rfloor$, since lengths grow by at most $K$ per step,
+including when the slots move. For coefficients on that ball,
+partition by permutation. Remove each common permutation on the right,
+a unitary operation. The tuples within that part were distinct in
+the source. The product bound and Cauchy--Schwarz over at most $q!$
+parts now give
+\[
+                     \norm{T_{f_Q}}\le E_N\norm f_2,\qquad
+                     E_N=\sqrt{q!}\,D_N^q .
+\]
+Set $L=k^3$ and for each $k$ take $N$ large enough that $R\ge k$
+and $\log(\sqrt{q!}\,C^q(N+1)^{Aq})\le R/k$. This is possible
+since $\log(N+1)/R\to0$ with $k$ fixed. Thus
+$\log E_N/R\le 1/k+qK(1+1/R)\log(2r)/(2k)\to0$.
+The choice is independent of every subsequent polynomial and matrix size.
+
+For an $h$ by $h$ matrix $P$ of group-ring elements supported in
+radius $s\ge1$, take $m=\lfloor R/(2s)\rfloor$, eventually positive.
+The support of $U=(P^*P)^m$ fits the ball. Applying $U$ to an
+identity mass in column $j$ recovers the inverse-indexed coefficients
+of $U_{ij}$ in component $i$. Thus $\norm{U_{ij}}_2\le\norm P^{2m}$.
+The quotient map on group rings commutes with multiplication and $*$.
+For a block matrix each block norm bounded by $b$ implies operator
+norm at most $hb$ by rowwise Cauchy--Schwarz. Therefore
+\[
+       \norm{P_Q}^{2m}\le h E_N\norm P^{2m}.
+\]
+The zero norm case is immediate. Otherwise $R/m\to2s$ gives the
+upper bound after roots. For the reverse bound take a fixed finite
+unit test supported in radius $t$. Its output uses radius at most
+$t+s$. When this ball embeds, all coordinate collisions, including
+in the output sum, agree exactly, so both norms are copied. Optimize
+after taking the lower limit. Zero padding handles rectangular
+matrices, and the assertion for a zero-dimensional matrix is vacuous.
+
+\section{Subdivisions, protected quotients and degrees}
+\paragraph{Mesh and the ordered realization (lines 489--524).}
+Take $\eta>0$ and use the diagonal theorem to get individual defects
+less than $\eta$ and joint radius below $x_0+\eta$. Append the
+factors to $B$ in turn by diagonal products from $G$. The kernels
+are finite intersections at each step, and \eqref{mesh} bounds each
+drop. The last group projects onto the joint image, hence its radius
+is below $x_0+\eta$. Prepending $G$ to the chain in increasing order
+costs at most one more step of size $\eta$. Before starting one may
+replace $B$ by $B\vee E$ with $E$ finite separating a prescribed
+finite set of $G$. The projection to $B$ has kernel embedded in $E$,
+so the upper radius is unchanged. Every quotient on this modified
+chain retains the set. For $\eta<w/6$ a point within $\eta$ of the
+midpoint lies strictly in the middle third.
+
+Make such a cut on each strict interval, retaining previous points.
+Widths at depth $j$ are at most $(2/3)^jw$. For any $x$ take the
+union of all kernels in the resulting countable chain with radii
+$\le x$. It is normal, and the family is nonempty even at $x_0$.
+At a given even time there are only finitely many labelled words,
+so the largest of finitely many stages witnessing the returns
+already has the complete return sum. Formula \eqref{return} and
+interchange of suprema give radius exactly $x$. At $x_1$ this
+includes the target kernel. The unions are nested as $x$ increases.
+An intersection taken along covers has no such argument. Indeed
+a free group has finite ball-separating quotients all of radius one.
+
+\paragraph{Effective access (lines 528--549).}
+Fix embeddings of the two endpoints by the images of their finitely
+many marked generators. Equality is decided by finite permutations
+and free reduction, including for the images obtained by diagonal
+products, without any subgroup membership algorithm. In finite
+quotients of the generated subgroup one may enumerate the image by
+finite closure. For a rational law compute $a_n=\norm{\mu^{*n}}_2$
+exactly as the square root of a rational. The free ball bound, the
+product argument and the permutation split, now on the original
+embedding, give
+\[
+ a_n^{1/n}\le \rho \le
+ \big(\sqrt{q!}(Kn+1)^{3q/2}\big)^{1/n}a_n^{1/n}.
+\]
+The left inequality uses a column and the right uses self-adjointness
+of the walk. The error is bounded by the multiplier minus one since
+$a_n\le1$. Search for that bound strictly below half the tolerance,
+then approximate the algebraic endpoints. No effectiveness of the
+unknown polynomial constants in the diagonal theorem is required.
+Enumerate all $k,N$ with $L=k^3$, compute lists by exhaustive finite
+procedures and dovetail strict inequalities on the finite chains.
+For finitely many disjoint open target intervals in increasing order
+some one chain visits every interval since its mesh can be made
+smaller than each length. This search is uniform in the supplied
+finite data. For arbitrary real weights existence still follows
+without using the search.
+
+\paragraph{Two probes (lines 551--608).}
+Fix $x_0<x\le x_1$ and an oracle set $Z$ computing $x$. Use the
+same original alphabet throughout. At step $n\ge1$ let the current
+arrow again be $G\to B$, with $r=\rho(G)<x\le s=\rho(B)$.
+Replace $B$ by $B'=B\vee E_n$ for a finite image separating the
+current radius-$n$ ball. Use the preceding search, with fixed
+deterministic scheduling, on the normalized coordinate
+$(\rho-r)/(s-r)$ to find one chain
+\[
+ G\longrightarrow A\longrightarrow D\longrightarrow V
+ \longrightarrow B'
+\]
+with internal coordinates in $(1/4,1/3),(5/12,1/2),(7/12,2/3)$
+respectively. Distinct radii force proper maps. Enumerate words to
+find $u$ trivial in $A$ but nontrivial in $G$, and $v$ trivial in
+$D$ but nontrivial in $A$. Find finite images $U$ of $G$ and $W$
+of $A$ detecting these respective words. All these data precede any
+use of the oracle at this step.
+\[
+\begin{array}{llll}
+\toprule
+\text{strict test}&\text{successor}&\text{permanent observations}
+ &\text{width ratio}\\
+\midrule
+x<\rho(V)&G\to V\vee U& u\ne1 &<2/3\\
+x>\rho(D),\ 0&A\to B'\vee W&u=1,\ v\ne1&<3/4\\
+x>\rho(D),\ 1&D\to B'&u=1,\ v=1&<7/12\\
+\bottomrule
+\end{array}
+\]
+The two tests overlap. Dovetail both with a deterministic tie rule.
+Equality at $D$ forces the first test and equality at $V$ the second.
+At $s=x$ both possible right rows retain the upper endpoint.
+Only the right rows consume a bit, the next unused bit of $Z$.
+Take each join from its row's source. In particular $W$ need not
+be a quotient of $D$. Every upper group still maps onto $B'$.
+The finite second projections cost zero in the upper radius.
+A word killed in a new source stays killed and a word surviving
+in a new target stays nontrivial. This proves the table.
+
+The widths tend to zero, with lower radius always strictly below
+$x$. A tail of left moves would keep that radius fixed, an
+impossibility. The lower union therefore attains $x$ by
+\eqref{return}, and infinitely many bits are read. After step $n$
+the limit still projects onto $E_n$. A word of length at most $n$
+trivial in the source at the start of that step remains trivial.
+Otherwise $E_n$ detects it forever. This proves both residual
+finiteness and $\WP\le_T Z$. Conversely a word oracle reconstructs
+the finite data at each stage, asks about $u$ and, when necessary,
+$v$, and recovers the chosen row. It can thus reconstruct the next
+arrow without simulating the comparison with $x$. Waiting for the
+$j$th right move terminates and returns bit $j$. Hence $Z\le_T\WP$.
+
+For $x=x_0$ use the initial source. For the general degree equality
+one may take the rational lower cut of $x$ as $Z$. For irrational
+$x$ every fast name computes that cut by strict comparison. For
+rational $x$ its cut is computable with the rational fixed.
+Conversely the cut supplies a fast name by bisection. This explains
+why redundant information in a chosen name cannot affect the
+least degree. With real weights and no effectiveness assertion,
+make the same choices by existence, choosing either right row when
+needed. No algorithm for finding these cuts is needed in this case.
+
+\section{Markings, edge cases and the HNN check}
+The universal group $G=C_2^{*a}*F_b$ has a $d$-regular tree by
+reduced normal form. Each marking in the theorem is an image.
+Put $q=d-1$. Orient toward one end, giving each vertex one parent
+and $q$ children. Summing $2|f_pf_c|\le |f_p|^2/\sqrt q+
+\sqrt q |f_c|^2$ gives the adjacency upper bound $2\sqrt q$.
+The radial function $q^{-j/2}$ on levels $0\le j\le n$ and zero
+outside has squared norm $1+nd/q$ and adjacency score
+$2nd/\sqrt q$. The ratio tends to $2\sqrt q$ even at $q=1$.
+Quotient monotonicity and the triangle inequality give the two
+universal bounds.
+
+For $b>0$ take the target $C_2^a\times\Z^b$. For $b=0$ take
+$(C_2*C_2)\times C_2^{a-2}$. The first two involutions in the latter
+case act along the line, with alternating edge colors. Interval
+or box indicators, constant on finite factors and normalized, have
+scores tending to one. Both targets are infinite, retain distinct
+nonidentity letters, and force every designated noninvolution to
+have infinite order. They belong to $\V$. For $G$, the map to
+$C_2^a$ tagging the involutions separately kills no conjugate of a
+marked involution. Its kernel acts freely on the barycentrically
+subdivided tree since an edge inversion would be just such a conjugate.
+It is free by the free-action theorem \cite{Serre}. Thus the relative
+argument applies for $d\ge3$. Both line cases at $d=2$ have computable
+word problem and the entire interval is the singleton $\{1\}$.
+
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+$d$&$(a,b)$&\text{upper group in the same order}\\
+\midrule
+2 & $(2,0),(0,1)$ & $C_2*C_2,\ \Z$\\
+3 & $(3,0),(1,1)$ & $(C_2*C_2)\times C_2,\ C_2\times\Z$ \\
+4 & $(4,0),(2,1),(0,2)$ &
+$(C_2*C_2)\times C_2^2,\ C_2^2\times\Z,\ \Z^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The cubic and quartic lower endpoints are $2\sqrt2/3$ and
+$\sqrt3/2$. No tree-endpoint multiplicity is needed. At each
+$x>\tau_d$ fix one set computing $x$ and interleave any binary
+sequence with it. The decoder is fixed by the original arrow and
+the pre-comparison scheduling, so equal marked kernels would give
+equal sequences. Each abstract finitely generated group has only
+countably many finite markings. The continuum lower bound follows
+by cardinal multiplication by $\aleph_0$, and the upper bound by
+countability of words.
+
+\paragraph{The exact window (lines 641--680).}
+Independently, let $m\ge1$ and let the ordered nonidentity involutions
+$s_0,\ldots,s_{m-1}$ generate finite $K$. Repetitions are permitted.
+Write $A=\langle s_0,\ldots,s_{m-2}\rangle$ and
+$B=\langle s_1,\ldots,s_{m-1}\rangle$, with empty subgroups trivial.
+Conjugation in any exact translation realization forces the indicated
+shift $\theta:A\to B$ to be an isomorphism. Equality of orders alone
+would not ensure well-definedness. Let $H$ be the HNN extension
+with $tat^{-1}=\theta(a)$. It is generated by $s_0,t$, maps onto
+every exact realization, and the height map to $\Z$ separates
+$t,t^{-1},s_0,1$ except for the pair $s_0,1$ separated in $K$.
+
+For a direct check that $K$ embeds, use left multiplication
+$\lambda$ on $K$. Match the orbits $Ax$ to $By$ by any bijection
+of orbit sets, possible since $|A|=|B|$. On matched orbits use
+$p(ax)=\theta(a)y$ for chosen representatives. Then
+$p\lambda(a)p^{-1}=\lambda(\theta(a))$. This gives a finite
+image of $H$ faithful on $K$, so also proves base injectivity.
+The kernel meets every conjugate of $K$ trivially. These are all
+vertex stabilizers in the Bass--Serre tree and the action has no
+inversions \cite{Serre}. Hence the kernel is free and $H\in\V$.
+Take the image of $H$ in $\Sym(K)\times\Z$ under this representation
+paired with height. It is infinite, virtually cyclic, faithful on $K$,
+and has radius one by finite-kernel lifting from the projected lazy
+walk on $\Z$. The minimum follows by quotient comparison from $H$.
+Every intermediate group preserves $K$, and the relative theorem
+fills the interval with the stated residual and degree conclusions.
+For equal endpoints use the paired image. With $m=1$ we recover
+$C_2*\Z$. If $A=B=K$, $H$ itself is finite-by-cyclic. No assumption
+is made about finiteness of longer windows, and this statement
+concerns the translation marking only.
+
+\section{What was already known}
+Kassabov and Pak \cite[Theorems 1.1, 1.2]{KP} give continuum many
+values at degree four and absence of isolated points in each degree
+at least three. Neither condition rules out an open gap. Their
+Open Problem 7.1 asks about the union over degrees. Since $\tau_d$
+tends to zero, the interval theorem implies that union is $(0,1]$.
+The degree-one case, if allowed, contributes only $1$.
+Bodart and Osin \cite[Theorems A, B]{BO} obtain transcendence for all
+markings of a finitely presented group and for a marking with decidable
+word problem. They address a different prescription problem. The
+current construction makes no claim of finite presentability.
+Ozawa's uniform exactness results \cite{Ozawa} give strong convergence
+under a common modulus. A sequence of different virtual embeddings
+with unbounded sizes is not supplied with such a modulus by the
+individual embeddings alone. Even strong convergence by itself would
+leave the individual near-invariance condition to prove.
+
+Within this series, \path{cayley-radii.tex} already fills compact
+subintervals of $(0,1)$ in every sufficiently large degree by
+padding a single interval. The later \path{fixed-degree.tex} joins
+a tree interval to a fixed-degree defect interval ending at zero.
+Its inverse Green comparison requires $Du\le1/20$ on the indicated
+window. The antipodal projection calculation, rechecked in
+\path{fixed-degree-audit.md}, gives the upper-end construction.
+Neither argument implies the small-degree assertion. In particular
+the union problem was already answered within the series.
+
+The signed turns of \path{cubic-intervals.tex} give intervals
+projecting onto $C_b*C_2$ for $b\ge40$. Their upper endpoints
+approach the tree value, so they cannot treat arbitrary targets.
+The finite-window formulation in \path{cubic-windows.md} gives a
+universal minimum but only controls the error from one compression.
+The two endpoint perturbations in \path{cubic-subdivision.md} need
+not have a uniform contraction. The tower in \path{cubic-stalling.md}
+illustrates the failure even with trivial kernel intersection, and
+its last section asks for the finite lists now constructed.
+The new ingredient relative to these sources is simultaneous recovery
+of the norm with arbitrarily small individual defects, by polynomially
+many tests per sphere at fixed cutting parameters. The degree decoder
+uses this freedom to protect both finite witnesses and old relations.
+A search of indexed work on cogrowth, spectral radii, strong
+convergence and computable word problems found no earlier external
+proof of the same fixed-marking interval. This comparison does not
+establish exhaustive priority.
+
+One later application in this series, \path{girth-extrema.tex}
+(lines 331--349 at \texttt{742fe5403}), uses just the relative theorem.
+For $G=C_g*C_2^{*(d-2)}$ let $H$ be the kernel of projection to
+the product of factors. It is free of finite index and infinite.
+The quotient $G/[H,H]$ is infinite virtually abelian. Append a
+finite quotient preserving the ball of radius $g+1$. The resulting
+group remains virtually abelian since it embeds in the product
+with that finite group. The radius is still one and every intermediate
+map preserves the induced radius-$g$ ball, hence the girth.
+This checks the use of the theorem independently of the question
+of which graph minimizes the radius at fixed girth.
+
+\section{What the kernel checks}
+The written proof uses elementary Hilbert space inequalities,
+the self-adjoint norm formula, free-product normal forms, the
+free action and HNN tree facts from \cite{Serre}, finite-index
+rewriting, and computability of real arithmetic with oracle machines.
+The free sphere estimate \cite{Haa} was rederived above. We now give
+the correspondence with the separate formal proof. All names below
+are relative to the namespace \texttt{Cayley}.
+
+\paragraph{Statement.}
+In \path{Main.lean}, \path{Marking.all_degrees_exact} is an
+equivalence quantified over $a,b,x$ with $a+2b\ge2$. The witness
+is an infinite group with Mathlib's residual finiteness property,
+a generating marking, equality of operator norm to $x$,
+surjectivity of word evaluation, and the asserted Turing degree
+equality. Its labels form
+$\operatorname{Fin}(a)\sqcup(\operatorname{Fin}(b)\times\{0,1\})$.
+Inversion fixes the first summand and flips the last bit in the
+second. Injectivity and exclusion of the identity force exactly $a$
+involutions. \path{Marking.prescribed_degree} allows an arbitrary
+total oracle computing $x$ under the strict lower bound. The
+inequalities for unrestricted groups are in \path{Marking.universal}.
+The names \path{prescribed} and \path{kassabov_pak} use actual finite
+subsets and their regular operators. The continuum assertion in
+\path{Marking.continuum} concerns abstract groups, separately from the
+degree prescription. At a single fixed oracle degree there are only
+countably many computable-from-that-oracle word problems.
+
+\paragraph{Independent analytic route.}
+The Hilbert space uses complex square-summable functions with
+counting measure. \path{Walk.radius_eq_norm} identifies the
+even-return definition with the norm of the projected walk for
+every symmetric law. \path{Prefix.lean} tracks one integer entry
+under conjugates of a shear of size six. Its absolute value grows
+strictly along a reduced path. An ordered-pair difference product
+and Mathlib's bound for the least common multiple suffice. The
+routing construction checks partial permutations, the product
+score and the simultaneous bound on every record. The
+convolution proof uses the two independent test indices of Section~2.
+The proof of \path{Diagonal.strong} first fixes a sequence of
+finite lists, then quantifies over complex matrices with arbitrary
+finite row and column types. The stages separate every fixed finite
+set eventually. For the upper estimate it suffices to sum the norms
+of all $h^2$ blocks of a power on the $h$ input columns.
+This larger factor disappears on taking roots. Likewise the scalar
+estimate may lose the square root on the exponential factor by
+choosing $k$ sufficiently large before sending the block length to
+infinity. The family supplies simultaneous unit tests in ambient
+regular representations, exactly as in the statement at line 426.
+
+\paragraph{Groups and limits.}
+For finitely generated groups \path{V.iff_virtual_quotient} equates
+the predicate on kernels with the stated finite-index condition,
+allowing different basis sets and an empty product.
+\path{criteria} supplies the entire subdivision criterion. Its
+consequences \path{middle_preserving}, \path{ordered_interval}
+and \path{norm_interval} separate the finite-set assertion, the
+one ordered family, and the individual residually finite groups.
+Countability in the last statement holds for every finitely generated
+source. The tree proof encodes the two orientations of a pair by
+opposite products of two reflections. It proves the lower bound
+using radial subsolutions with numerator
+$(j+1)\max(N-j,0)$ over $(d-1)^{j/2}$ and rate
+$\tau_d(N-1)/N$. The other endpoint uses distinct reflections
+and translations on the line, including the all-involution case.
+For the HNN extension the proof builds a free labelling of a
+finite permutation action directly. Theorems \path{Window.Data.interval},
+\path{Window.Data.value_degree} and \path{Window.Data.prescribed}
+use an injective map of the entire base, equality of the translated
+tuple and the connected simple cubic marking.
+
+\paragraph{What is effective.}
+The predicate \path{Coding.StrictRealization} appearing in intermediate
+lemmas is proved in \path{Coding.strict}. Finite tables implement
+substitution, diagonal products, word evaluation, protection in a
+finite image and the strict return tests. A search for a cut only
+has to find a substitution on the lower table followed by intersection
+with the upper kernel. The list argument supplies such a witness
+because finitely many substitutions combine into one by taking
+their diagonal. This avoids a test for arbitrary kernel containment.
+The verified partial recursive search terminates on valid inputs.
+One enumerated word is protected at each step, which suffices for
+residual finiteness and the reduction deciding the word problem.
+
+In lattice units with origin $p/m$ and positive spacing $w/m$,
+the two endpoint radii lie strictly in slots $(0,1),(100,101)$.
+The three interior slots are $(28,29),(45,46),(61,62)$.
+The rational comparison at slot $53$ goes right just when
+$(p+53w)/m<x$. Equality goes left. Every new width is at most
+$3/4$ of the old. Both oracle reductions use Mathlib's Turing
+reducibility. \path{Coding.least_name_degree} proves leastness
+among dyadic names with error $2^{-n}$ at precision $n$.
+Such names are equivalent for computing a real in $[0,1]$ to rational
+approximations of prescribed accuracy, by requesting two extra bits
+and rounding to a nearest dyadic. The rational case of the cut
+argument is pointwise. It gives no uniform equality test on real
+inputs. \path{RationalLaw.value_degree} and
+\path{RationalLaw.prescribed} transfer the construction to symmetric
+rational laws with generating positive support by taking integer
+copies and verifying the word recodings in both directions.
+
+\paragraph{Verification boundary.}
+The package uses Lean 4.36.0 and the Mathlib revision recorded
+in \path{lake-manifest.json}. Its replay checks all 54 local
+modules. The transitive axiom inspection permits only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+See \path{all-degrees-lean/README.md} for the commands and report.
+No theorem of the preceding papers or of the literature comparison
+is imported as an axiom. The formal deliverable proves the theorem
+statements by the routes above. Source provenance, priority,
+the finite diagnostics, the later girth application and the
+specific alternate estimates in this audit are written checks.
+The historical draft and its PDF remain unchanged.
+
+\begin{thebibliography}{9}
+\bibitem{KP} M. Kassabov and I. Pak,
+\href{https://doi.org/10.4171/GGD/1010}{Monotone parameters on Cayley graphs
+of finitely generated groups}, Groups Geom. Dyn. 20 (2026), 1493--1521.
+\bibitem{BO} C. Bodart and D. Osin,
+\href{https://arxiv.org/abs/2404.17840}{A finitely presented group with
+transcendental spectral radius}, arXiv:2404.17840.
+\bibitem{Ozawa} N. Ozawa,
+\href{https://arxiv.org/abs/2604.22412}{Uniform amenability at infinity},
+arXiv:2604.22412.
+\bibitem{Haa} U. Haagerup, An example of a nonnuclear $C^*$-algebra,
+which has the metric approximation property, Invent. Math. 50 (1979),
+279--293.
+\bibitem{Serre} J.-P. Serre, \emph{Trees}, Springer, 1980,
+Chapter I, in particular Sections 3 and 5.
+\end{thebibliography}
+\end{document}

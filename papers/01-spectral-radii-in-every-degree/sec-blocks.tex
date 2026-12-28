@@ -1,0 +1,287 @@
+\section{Reading the blocks of a free word}\label{sec:blocks}
+
+Write $F=F_r$ with $r\ge2$ and fix its basis.
+For a finite set $X$ use the following right-action convention
+for the permutation wreath product $J^X\rtimes\Sym(X)$.
+An element has a permutation $x\mapsto xg$ and labels $c(x,g)\in J$.
+Multiplication is given by
+\begin{equation}\label{e:cocycle}
+             c(x,gh)=c(x,g)c(xg,h).
+\end{equation}
+Thus directed edges for each basis letter, forming a permutation
+on $X$, with arbitrary labels in $J$, specify a homomorphism
+from $F$. The reverse edge uses the inverse label. We distinguish
+the letter being read from its label in $J$.
+
+\begin{lemma}\label{l:prefix}
+There is a fixed embedding of $F$ into $\mathrm{SL}_2(\Z)$
+such that for every reduced word of length $n\ge1$ some modulus
+$2\le m\le C_r(n+1)^3$ separates its $n+1$ prefix products
+under reduction modulo $m$.
+\end{lemma}
+
+\begin{proof}
+For rank two use the upper and lower unipotent matrices with
+off-diagonal entry 3. On real column vectors each nonzero power
+of the upper one takes $|x|\le |y|$ into $|x|>|y|$ away
+from zero, and the lower one interchanges the roles. Starting
+with $(1,1)$ proves freeness. For larger rank use distinct
+conjugates of one basis element by powers of the other. After
+collecting consecutive equal conjugators, free reduction proves
+their independence.
+
+For every pair of distinct prefixes choose a nonzero entry of
+the matrix difference. The product $D$ of these nonzero integers
+has $\log |D|=O_r((n+1)^3)$ by exponential entry growth.
+Some integer $m$ in the stated range does not divide $D$.
+Indeed $\operatorname{lcm}(1,\ldots,N)\ge 2^N/(N+1)$,
+since every $\binom Nj$ divides the lcm. At a prime $p$ each
+power $p^i\le N$ contributes at most one to the valuation of
+the binomial by the factorial formula. Choose $N$ large enough
+that the lcm exceeds $|D|$. If any chosen difference vanished
+modulo $m$ then $m$ would divide $D$.
+\end{proof}
+
+
+\subsection{A three-block example}
+Take $F=\langle a,b\rangle$, $k=3$, $L=2$ and $n=10$. Consider
+the reduced word
+\[
+  \underbrace{ab}_{v_1}\ \underbrace{aa}_{d_1}\
+  \underbrace{ba}_{v_2}\ \underbrace{bb}_{d_2}\
+  \underbrace{ab}_{v_3}.
+\]
+For this example one may take any modulus separating the eleven
+prefixes, for instance a prime larger than all nonzero absolute
+entry differences. In the partition below we choose a modulus
+deterministically for each word. Record the two joining words and
+the start and end residues of each block. Think of each pair of
+residues as two distinguished vertices in a separate copy of the
+finite graph. We retain the paths between them used by words with
+this same record.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth, every node/.style={font=\small}]
+\foreach \x/\i/\w in {0/1/ab,4/2/ba,8/3/ab}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[rounded corners=4pt,fill=blue!4,draw=blue!45!black] (-.24,-.46) rectangle (2.24,.74);
+ \draw[->,thick] (0,0)--(1,.36)--(2,0);
+ \fill (0,0) circle (1.6pt) (1,.36) circle (1.6pt) (2,0) circle (1.6pt);
+ \node at (1,-.19) {$v_{\i}=\w$};
+ \node at (1,1.04) {copy $\i$};
+ \node at (1,-.85) {$L_{\i}$};
+ \end{scope}}
+\foreach \x/\w in {2/a,6/b}{
+ \draw[->] (\x,0)--++(2,0);
+ \fill (\x+1,0) circle (1.6pt);
+ \node at (\x+.5,.24) {$\w$};
+ \node at (\x+1.5,.24) {$\w$};
+ \node at (\x+1,-.85) {$1$};}
+\node[anchor=east] at (-.36,0) {path};
+\node[anchor=east] at (-.36,-.85) {labels};
+\end{tikzpicture}
+\caption{One path before completion to permutations. The middle
+vertices of the two joining paths are fresh. Each block contributes
+a syllable in its own factor, while each joining edge contributes
+the identity. The reversed copy used to complete the graph is omitted.}
+\label{fig:three}
+\end{figure}
+
+Two finite images serve different purposes. The small image records
+where a block begins and ends. The second, possibly much larger,
+image distinguishes all words in the ball of radius ten. Using a
+different copy of the second image for each block gives the label
+\[
+    \overline{ab}^{\,(1)}\,\overline{ba}^{\,(2)}\,
+    \overline{ab}^{\,(3)}\ \in L_1*L_2*L_3 .
+\]
+The first and last syllables lie in different factors even though
+they spell the same word. From the three syllables we recover the
+three blocks. From the record we supply the missing $aa$ and $bb$.
+Thus the label determines the word within its class. In a convolution
+the possible merge of one syllable costs at most $\sqrt{4^2}=4$,
+even though the original word has length ten.
+
+The example illustrates the bookkeeping only. With $L=2$ the
+displacement estimate below is vacuous. We will take long joining
+paths so that a unit vector can change gradually from one block to
+the next, then take words much longer than all the joining paths
+combined.
+
+\subsection{Partition and construction}
+
+\begin{lemma}\label{l:class}
+Fix $k\ge2$ and $L\ge2$. For $n\ge (k-1)L+k$ the reduced
+words of length $n$ can be partitioned into at most
+$C(n+1)^A$ classes, with $C,A$ depending only on $r,k,L$.
+For each class there is a quotient $P$ of $F$ in $\V$ with
+the following properties.
+\begin{enumerate}
+\item In an ambient group containing $P$ there is a nonnegative
+unit vector with score at least $1-16(k-1)/L$ for each basis
+letter.
+\item If $f$ is supported in the class, then
+\[
+  \|f_P\|_P\le (k+1+k(2r)^{\lceil n/k\rceil/2})\|f\|_2 .
+\]
+\end{enumerate}
+\end{lemma}
+
+The proof occupies the rest of this section. We first fix the
+partition, then construct a permutation action, estimate its labelled
+operators and build a vector for the same action.
+
+\paragraph{The record of a word.}
+Cut each word in the form
+\[
+          w=v_1d_1v_2d_2\cdots d_{k-1}v_k,
+       \qquad |d_i|=L.
+\]
+The nonempty block lengths $|v_i|$ are fixed in advance, differing
+by at most one. The connecting words $d_i$ are actual subwords
+of $w$. Record the modulus from Lemma~\ref{l:prefix}, choosing
+the least possible, the connecting words, and the prefix residues
+immediately before and after each block. Use one class for each
+record. There are at most $m^4$ residues at modulus $m$, and
+$(2r)^{(k-1)L}$ choices suffice for the connecting words.
+This proves the polynomial bound.
+
+\begin{lemma}\label{l:graph}
+Fix a nonempty class with its record. There is a finite set $X$
+on which each basis letter acts by a permutation, with the following
+description.
+\begin{enumerate}
+\item The original graph has disjoint block copies $1,\ldots,k$
+with distinguished vertices $x_i,y_i$ in copy $i$. Every block
+$v_i$ in the class reads from $x_i$ to $y_i$ within copy $i$
+along the recorded matrix action. No such path revisits either
+endpoint in its interior.
+\item A single path labelled $d_i$ joins $y_i$ to $x_{i+1}$.
+Its $L-1$ interior vertices are new and distinct for each path.
+Thus every word of the class takes $x=x_1$ to $y=y_k$.
+\item The set $X$ consists of the original vertices and one twin
+of each. For each basis letter the prescribed directed edges
+form a partial bijection. On the twins these edges are reversed,
+with the same basis letter. All remaining edges join a vertex
+and its twin. In particular there are exactly $2(k-1)L$ connector
+edges across the two copies, counting directed basis edges before
+adjoining their formal inverses.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Fix a nonempty class. For each block number $i$ take a separate
+copy of the Cayley graph of the finite matrix image modulo $m$,
+using the basis letters as directed permutations. Keep the union
+of the paths read by $v_i$ from its recorded start to its
+recorded end, with their inverses. Join the end in copy $i$ to
+the start in copy $i+1$ by a single path spelling $d_i$, using
+fresh interior vertices. All words of this class have exactly
+these endpoints and this connecting word.
+
+For each basis letter the edges so far form a partial bijection.
+Within a copy this follows from the matrix action. At the start
+of a block no block path can return to that start, by separation
+of prefixes for the individual word. Thus the only outgoing
+letters used there are possible first letters of the block.
+None is the inverse of the preceding connecting letter, by
+free reduction. At the end the reverse argument applies.
+Internal vertices of a joining path also satisfy the condition
+by free reduction. Different block paths in the same copy may
+intersect freely.
+
+Double the graph, reversing the directed basis edges in the
+second copy. For each basis letter, a missing outgoing edge at
+an original vertex corresponds to a missing incoming edge at its
+twin. Fill it by the edge to its twin. Likewise fill missing
+incoming edges from the twin. This completes all permutations
+on a finite set $X$.
+
+Take $x$ to be the recorded start in the first copy and $y$ the
+recorded end in the last. Completion leaves the prescribed paths
+unchanged.
+\end{proof}
+
+\begin{lemma}\label{l:labels}
+The action of Lemma~\ref{l:graph} admits labels in a free product
+$J=L_1*\cdots*L_k$ of finite groups such that its labelled image
+$P$ belongs to $\V$ and satisfies part 2 of Lemma~\ref{l:class}.
+\end{lemma}
+\begin{proof}
+Choose a finite image of $F$ injective on its radius-$n$ ball,
+for instance by reducing the integral embedding modulo an integer
+larger than every nonzero absolute entry difference on this ball.
+Take separate copies $L_i$ of this image and put $J=*_{i=1}^k L_i$.
+On a block edge in the original copy $i$ use as label the image
+of the letter in $L_i$. Use identity labels on the joining paths,
+the second copy and the added edges. Formula~\eqref{e:cocycle}
+defines the image $P\le J^X\rtimes\Sym(X)$. The group $J$ is
+virtually free, as can also be seen from the explicit embedding in Section~\ref{sec:extensions}. Hence $P\in\V$.
+
+All words in the class take the same vertex $x$ to the same
+vertex $y$, and
+\[
+        c(x,w)=\bar v_1\bar v_2\cdots\bar v_k
+\]
+has nontrivial successive syllables in $L_1,\ldots,L_k$.
+This map is injective on the class by the fixed connecting words
+and the injectivity of the finite images on blocks. Choose one
+$w_0$ in the class and multiply the operator on the right by the
+unitary of $w_0^{-1}$. All terms now belong to the stabilizer
+of $x$, on which evaluation of the label at $x$ is a homomorphism.
+The labels there are $c(x,w)c(x,w_0)^{-1}$. Apply
+\eqref{e:positive} to the absolute coefficients in this subgroup,
+pass to $J$ by cosets, and undo the common right unitary in $J$.
+Lemma~\ref{l:syllables} gives the asserted bound with
+$M=(2r)^{\lceil n/k\rceil}$. No reduction of a variable last
+syllable against a fixed suffix enters the estimate.
+
+\end{proof}
+
+\begin{lemma}\label{l:vector}
+For the labelling of Lemma~\ref{l:labels} the ambient regular
+representation admits a nonnegative unit vector with score at least
+$1-16(k-1)/L$ on each basis letter.
+\end{lemma}
+\begin{proof}
+The vector must be constant under the labels used within a block.
+A connector has trivial labels but must carry the vector from one
+finite subgroup to the next. Spreading the change across $L$ edges
+makes the sum of squared changes of order $1/L$.
+
+Give each vertex $z$ in block $i$ the nonnegative unit vector
+$\xi_z=|L_i|^{-1/2}\mathbf1_{L_i}$ in $\ell^2(J)$.
+Along each path of length $L$ use the normalizations of the
+linear interpolants of its two endpoint vectors at times $j/L$.
+Give every twin the same vector as its original. The unnormalized
+interpolants have norm at least $1/\sqrt2$ by nonnegativity.
+The distance of consecutive normalized vectors is at most $4/L$,
+since normalization on vectors of norm at least $a$ is
+$2/a$-Lipschitz.
+
+On the whole wreath product put
+\[
+   \Xi(g)=|\Sym(X)|^{-1/2}\prod_{z\in X}
+                           \xi_{zg}\big(c(z,g)\big).
+\]
+It has norm one by summing first over independent labels.
+For a basis letter $s$, formula~\eqref{e:cocycle} and the change
+of indices $z\mapsto zg$ give
+\[
+      \ip{\Xi}{R_s\Xi}
+            =\prod_{z\in X}\ip{\xi_z}{R_{c(z,s)}\xi_{zs}} .
+\]
+All factors belong to $[0,1]$. They are one on block edges by
+subgroup invariance, on reversed block edges of the second copy
+by the identity labels, and on edges between twins by construction.
+Each path edge costs at most $(4/L)^2/2$ in the deficit.
+At most $2(k-1)L$ such edges occur, counting both copies.
+The product deficit is at most the sum of the deficits, as required.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{l:class}]
+Use one quotient per nonempty record. Lemma~\ref{l:graph} fixes the
+action for the record. Lemmas~\ref{l:labels} and~\ref{l:vector}
+apply to the same quotient, giving the two required estimates.
+The polynomial bound follows from the count of records above.
+\end{proof}

@@ -1,0 +1,36 @@
+\section{Subdivision with a fixed source and target}\label{sec:cuts}
+
+\begin{proof}[Proof of Theorem~\ref{t:relative}, parts 1 and 2]
+Take a list in Theorem~\ref{t:diagonal} with individual defects
+less than $\eta$ and diagonal radius below $x_0+\eta$.
+This is possible for each $\eta>0$ since a unit vector of
+displacement at most $\alpha$ for every step has score at least
+$1-\alpha^2/2$. Starting with $B$, append the factors one by one
+in diagonal product over $G$. All the groups belong to $\V$.
+Each drop is at most $\eta$ by \eqref{e:mesh} and the final
+radius is below $x_0+\eta$ by projection onto the diagonal of
+the list. This gives a finite chain from $G$ to $B$ of mesh
+at most $\eta$ in radius, adding $G$ at its lower end.
+
+To preserve a given finite set first replace $B$ by $B\vee E$,
+where $E$ is a finite quotient of $G$ injective on that set.
+Such a quotient follows by reducing the coordinates of
+\eqref{e:ambient} in one finite free-group image separating the
+required entries. The map $B\vee E\to B$ has finite kernel and
+does not change the radius. Now all groups on the chain to
+$B\vee E$ preserve the finite set. Taking $\eta<w/6$ gives part 1.
+
+For part 2 subdivide every interval in the middle third, without
+changing either endpoint. The successive refinements are chains
+in the quotient order and the maximum width tends to zero.
+For a given $x$ take the union of the kernels in $G$ at chain
+points of radius at most $x$. They are nested and all lie in
+$\ker(G\to B)$. At any fixed time every return test in the
+union quotient stabilizes at a chain point, since there are
+only finitely many words to check. For a symmetric finite law
+the radius is $\sup_n\mu^{*2n}(1)^{1/(2n)}$, by the spectral
+theorem and faithfulness of the identity trace. Interchanging
+the two suprema gives exactly $x$. The kernels are nested
+also as $x$ varies. Injectivity on subgroups follows by
+composition with the map onto $B$.
+\end{proof}

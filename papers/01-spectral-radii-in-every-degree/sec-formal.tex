@@ -1,0 +1,48 @@
+\section{Formal verification and scope}\label{sec:verify}
+The Lean development~\cite{Lean} uses labelled walks on quotients.
+The return formula connects this model to the operator norm.
+Table~\ref{tab:lean} lists entry points relative to the namespace
+\texttt{Cayley}. The accompanying proof map links each numbered
+statement to the relevant source.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\hline
+Statement & Lean declaration \\ \hline
+Theorem~\ref{t:range}, range and degrees & \texttt{Marking.all\_degrees\_exact}, \texttt{Marking.prescribed\_degree}\\
+Multiplicity of groups & \texttt{Marking.continuum}\\
+Union over degrees & \texttt{kassabov\_pak}\\
+Theorem~\ref{t:diagonal}, both parts & \texttt{Diagonal.strong}\\
+Theorem~\ref{t:relative}, middle third & \texttt{middle\_preserving}\\
+Ordered chain & \texttt{ordered\_interval}\\
+Individual realizations & \texttt{norm\_interval}, \texttt{RationalLaw.prescribed}\\
+Corollary~\ref{c:window}, exact window & \texttt{Window.Data.interval}, \texttt{Window.Data.prescribed}\\
+\hline
+\end{tabular}
+\caption{Selected formal statements.}\label{tab:lean}
+\end{table}
+
+In particular, \texttt{Diagonal.strong} gives a single sequence of
+lists for both parts of Theorem~\ref{t:diagonal}. For every
+$\varepsilon>0$, eventually every factor in the $j$th list satisfies
+\texttt{AmbientTest} with bound $\varepsilon^2$. This means that
+one unit vector for that factor has squared displacement at most
+$\varepsilon^2$ under every marked generator. The same sequence
+is eventually injective on each finite set and gives convergence
+of the norms of all fixed finite matrices.
+
+The formalization proves the indicated results without checking
+each line of this exposition. For example, Section~\ref{sec:degrees}
+protects a ball at each stage, while the formal construction protects
+one word at a time in an enumeration. For Corollary~\ref{c:window}
+the formal proof uses explicit free labels in place of the appeal
+to Bass--Serre theory. The historical comparisons, the worked example,
+the discussion of uniform exactness and the deduction in Corollary~\ref{c:cogrowth} are written arguments
+outside the formal claims. The finite diagnostic programs are
+separate tests.
+
+The accompanying report records a fresh kernel replay of 54 modules
+with Lean 4.36.0. The recorded transitive axioms are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The repository pins Mathlib and gives commands to reproduce the checks.

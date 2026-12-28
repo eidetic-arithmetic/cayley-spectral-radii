@@ -1,0 +1,85 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,tikz,url}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\definecolor{ink}{HTML}{153F52}
+\setlength{\textwidth}{6.42in}
+\setlength{\oddsidemargin}{.04in}
+\setlength{\textheight}{8.92in}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{20pt}
+\setlength{\topmargin}{\dimexpr .04in-\headheight-\headsep\relax}
+\setlength{\footskip}{30pt}
+\makeatletter
+\def\ps@cayley{\def\@oddhead{\vbox{\hbox to\textwidth{\small\itshape Spectral radii of Cayley graphs in every degree\hfil}\vskip3pt\hrule}}\let\@evenhead\@oddhead
+\def\@oddfoot{\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{cayley}
+\newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\enspace\ignorespaces}{\unskip\nobreak\hfill$\square$\par\medskip}
+\IfFileExists{ltxcmds.sty}{%
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Spectral radii of Cayley graphs in every degree},
+ pdfauthor={Jason Gray and Nick Etz}}}{}
+% Minimal XeTeX installations without hyperref.
+\providecommand{\href}[2]{\ifdefined\XeTeXversion
+  \special{pdf:bann << /Type /Annot /Subtype /Link /Border [0 0 0]
+    /A << /S /URI /URI (#1) >> >>}\textcolor{ink}{#2}\special{pdf:eann}%
+  \else #2\fi}
+\IfFileExists{ltxcmds.sty}{}{\AtBeginDocument{\ifdefined\XeTeXversion
+  \special{pdf:docinfo << /Title (Spectral radii of Cayley graphs in every degree)
+  /Author (Jason Gray and Nick Etz) >>}\fi}}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\degT}{\operatorname{deg}_{\rm T}}
+\newcommand{\WP}{\operatorname{WP}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\setlength{\emergencystretch}{2em}
+\title{\textbf{Spectral Radii of Cayley Graphs in Every Degree}}
+\author{Jason Gray \and Nick Etz}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every $d\ge 2$ the spectral radii of simple random walks on
+$d$-regular Cayley graphs form exactly $[2\sqrt{d-1}/d,1]$.
+In the unnormalized convention of Bell, Liu and Mishna, the
+reciprocals of the radii of convergence of cogrowth series in
+$[2\sqrt2,\infty)$ form exactly $[2\sqrt2,3]\cup[2\sqrt3,\infty)$.
+This answers their Question 4.2.
+One can prescribe the number of involutions in the marking,
+require residual finiteness and give the word problem exactly
+the Turing degree of the radius. The key construction gives
+finite lists of quotients of a free group. The individual walk
+radii tend uniformly to one, while the regular representations
+of the diagonal images converge strongly
+to the free regular representation. We separate the prefixes of
+a word by a small modulus and read its long blocks in distinct
+finite factors of a free product. A convolution estimate pays for
+only one block. This yields balanced subdivision inside every
+strict spectral interval of marked quotients virtually embedding
+in finite products of free groups.
+\end{abstract}
+\noindent\textbf{Keywords:} Cayley graphs, spectral radius, random walks on groups, strong convergence, diagonal products, word problem, formal verification.\\
+\textbf{MSC 2020:} 20F65 (primary); 05C25, 20F10, 60B15, 68V15 (secondary).
+
+\input{sec-intro}
+\input{sec-norm}
+\input{sec-blocks}
+\input{sec-strong}
+\input{sec-subdivision}
+\input{sec-coding}
+\input{sec-markings}
+\input{sec-formal}
+\input{refs}
+\end{document}

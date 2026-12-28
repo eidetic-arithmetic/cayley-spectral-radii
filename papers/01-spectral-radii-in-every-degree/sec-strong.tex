@@ -1,0 +1,137 @@
+\section{Strong convergence of finite diagonal images}\label{sec:strong}
+
+\subsection{From classes to a ball}
+The useful estimate is on \emph{all} coefficients on a finite ball,
+before taking powers. With $r,k,L$ fixed, take the list of
+Lemma~\ref{l:class} for all eligible lengths up to $N$ and append
+a finite quotient injective on the radius-$N$ ball. Denote the
+diagonal image by $T_N$. The extra factor has score one on
+every letter. For the finitely many small lengths use the
+$\ell^1$ bound. Write $f=\sum_C f_C$ for the restrictions to the
+classes, treating the bounded initial ball as one extra part.
+For each other part choose its own quotient $P_C$. Projection from
+$T_N$ to $P_C$ and \eqref{e:positive} give
+\[
+ \|(f_C)_{T_N}\|_{T_N}
+ \le \|(|f_C|)_{P_C}\|_{P_C}
+ \le \bigl(k+1+k(2r)^{\lceil N/k\rceil/2}\bigr)\|f_C\|_2.
+\]
+If there are $h$ parts, disjointness gives
+$\sum_C\|f_C\|_2\le\sqrt h\|f\|_2$. Both $\sqrt h$ and
+the cost of the initial ball are absorbed in a polynomial for fixed
+$r,k,L$. Consequently
+\begin{equation}\label{e:ball}
+  \|f_{T_N}\|_{T_N}\le D_N\|f\|_2,\qquad
+  D_N=C'(N+1)^{A'}(2r)^{N/(2k)},\qquad
+                      \supp f\subseteq B_F(N).
+\end{equation}
+Here and below polynomial constants may depend on $r,k,L$,
+but never on $N$. The different pieces are estimated in different
+quotients. The diagonal image projects to every one of them.
+
+\begin{lemma}\label{l:product}
+Suppose $\phi:F\to T$ satisfies the bound in \eqref{e:ball}
+on a ball, with constant $D$. For the product map on $F^q$ the
+corresponding bound on the Cartesian power of that ball holds
+with constant $D^q$.
+\end{lemma}
+\begin{proof}
+Split the input into slices $f_g$ at the first coordinate
+$g\in F$. After pushing the other coordinates forward write
+$A_g$ for their convolution operators. On $\ell^2(T)$ with
+values in the remaining Hilbert space the norm of
+$\sum_g R_{\phi(g)}\otimes A_g$ is at most that of
+$\sum_g \|A_g\| R_{\phi(g)}$, by taking the Hilbert norm in
+each fiber and using the triangle inequality. The latter is
+at most $D(\sum_g\|A_g\|^2)^{1/2}$. Induct on $q$.
+In particular we need no assumption about simultaneous tensor
+powers of an abstract strongly converging sequence.
+\end{proof}
+
+\subsection{Finite permutation extensions}\label{sec:extensions}
+Every $G\in\V$ has an embedding
+\begin{equation}\label{e:ambient}
+             G\ \hookrightarrow\ F^q\rtimes\Sym(q)
+\end{equation}
+with the coordinates permuted. In fact, take an embedding
+$\pi:H\to F^l$ on a finite-index subgroup, right cosets
+$x\in H\backslash G$, and representatives $u_x$, with $u_H=1$.
+Use the permutations $x\mapsto xg$ and tuple labels
+$\pi(u_x g u_{xg}^{-1})$. They satisfy \eqref{e:cocycle}.
+The kernel lies in $H$ and the label at $H$ detects all of $H$.
+Flatten the tuples of length $l$ to get \eqref{e:ambient}.
+Products and further permutation wreath products of these
+embeddings are again of the displayed form by permuting blocks.
+
+For completeness the embedding required for $J=*L_i$ in
+Lemma~\ref{l:class} is effective. Use the action on
+$Y=\prod L_i$ by the natural projection. In a free group on
+symbols $e_{y,i}$ give a letter $a\in L_i$ at $y$ the label
+$e_{y,i}e_{ya,i}^{-1}$. These labels telescope within a factor,
+so give a homomorphism by \eqref{e:cocycle}. A reduced product
+of nonidentity syllables has a nonempty freely reduced label at
+every $y$, since adjacent factors differ. This embeds $J$ into
+a permutation extension of a product of free groups. In fact
+the kernel of the permutation action embeds into a single free
+group by evaluating at one $y$.
+
+\subsection{One sequence for all matrices}
+The list will depend on the marking and on a requested accuracy.
+The matrix size and support radius enter only after the lists have
+been chosen. This order lets us obtain a single sequence for every
+matrix size.
+\begin{proof}[Proof of Theorem~\ref{t:diagonal}]
+Fix \eqref{e:ambient} and an integer $K\ge1$ bounding the free
+coordinate lengths of the steps. For each individual free quotient
+$F\to P_i$ used in \eqref{e:ball} project all $q$ coordinates
+by this same map, keeping the permutation. Take the resulting
+image of $G$. This is in $\V$. For the individual assertion use
+the vector for $P_i$ in its ambient group. The displacement of a
+basis letter or its inverse is at most $\sqrt{32(k-1)/L}$.
+A word of length at most $K$ costs at most $K$ times this by
+telescoping. Use the tensor of $q$ identical vectors and the
+normalized constant on the outer permutation group. The same
+product calculation as in Lemma~\ref{l:class} bounds displacement
+by $K\sqrt{32q(k-1)/L}$. All tests are nonnegative. They work
+for projected laws with arbitrary fixed weights.
+
+The diagonal of the resulting images is precisely the image of
+$G$ in $T_N^q\rtimes\Sym(q)$, since equality is tested by the
+common permutation and every individual coordinate image.
+Call it $Q$. It is injective on the $G$-ball of radius
+$R=\lfloor N/K\rfloor$. For $f$ on that ball, separate the terms
+by their permutation and remove that permutation on the right.
+Within a part the original coordinate tuples are distinct by
+\eqref{e:ambient}, and each length is at most $KR\le N$.
+Lemma~\ref{l:product}, the coset observation and Cauchy--Schwarz
+over the permutations give
+\begin{equation}\label{e:global}
+             \|f_Q\|_Q\le\sqrt{q!}\,D_N^q\|f\|_2.
+\end{equation}
+
+The order of choices matters. We first fix $k$ and take $L=k^3$.
+This makes the individual displacements $O(1/k)$ for fixed $G,S$
+and embedding. Only now do we enlarge the ball. The constants
+$C',A'$ can grow arbitrarily fast with $k$ without affecting the
+argument. For each $k$ choose
+$N$ sufficiently large that $R\ge k$ and
+$\log(\sqrt{q!}(C'(N+1)^{A'})^q)\le R/k$.
+The remaining exponential term contributes at most
+\[
+  \frac{qN\log(2r)}{2kR}\le \frac{qK\log(2r)}{2k}(1+1/R)
+\]
+to the logarithm of the multiplier divided by $R$. Letting $k$
+tend to infinity gives the required $o(R)$ logarithmic bound.
+For a square matrix $P$ of size $h$ and support radius $s\ge1$,
+use $m=\lfloor R/(2s)\rfloor$ and apply the estimate entrywise
+to $(P^*P)^m$. Each entry has $\ell^2$ norm at most
+$\|P\|^{2m}$ by testing the corresponding column at the identity.
+Hence
+\[
+             \|P_Q\|^{2m}\le h\,\exp(o(R))\,\|P\|^{2m}.
+\]
+Taking roots proves the upper limit. Every fixed finite test
+and its image under $P$ are eventually copied isometrically by
+ball injectivity, proving the lower limit. Rectangular matrices
+are covered by padding with zeros.
+\end{proof}

@@ -1,0 +1,117 @@
+\section{Preserving finite quotients and reading the choices}\label{sec:degrees}
+
+\subsection{What an oracle must supply}
+The union construction in Section~\ref{sec:cuts} suffices to realize
+the radius. To recover the word problem we also need to know when
+a given word has acquired its final status. We therefore preserve
+finite quotients as we subdivide. A second pair of words lets us
+read the choices back from the limit group.
+\paragraph{Names of reals.}
+A fast name for $x$ gives, on input $n$, a rational within $2^{-n}$
+of $x$. A particular name can carry irrelevant information. The
+lower cut $\{q\in\mathbb Q:q<x\}$ computes a fast name by bisection.
+For irrational $x$ any fast name decides membership of each rational
+in this cut by refining the approximation until the two are separated.
+For rational $x$ the cut is computable with $x$ fixed. This proves
+leastness pointwise. It gives no uniform test for equality to a
+rational from an arbitrary name.
+
+\paragraph{Effective data.}
+The initial arrow is fixed. We do not need an algorithm that recovers
+finite-index subgroups or embeddings from presentations.
+We retain the two embeddings
+\eqref{e:ambient} on the marked generators as finite data.
+Every operation above produces such data effectively. Equality
+is tested by permutation and free reduction. For any given ball,
+finite separating quotients can be found by the integral matrix
+construction. In these coordinates the radius of a rational walk
+is uniformly computable. Indeed, by the free ball estimate after
+Lemma~\ref{l:syllables} and the proof of \eqref{e:global},
+\[
+ \|\mu^{*n}\|_2\le \rho(G)^n
+     \le \sqrt{q!}\,(Kn+1)^{3q/2}\|\mu^{*n}\|_2 .
+\]
+All finite sums are computable and the ratio after taking roots
+tends effectively to one. This also gives a direct algorithm
+for finding any prescribed finite set of ordered cuts in open
+subintervals of $(x_0,x_1)$ with disjoint closures. Enumerate
+the lists with $k\ge2$, $L=k^3$, and all ball radii $N$.
+Form their finite chains and dovetail the strict comparisons,
+using the first success in a fixed schedule. The proof above
+guarantees termination. No effective estimate on the rate of
+strong convergence is needed.
+
+\subsection{Encoding a bit while shrinking the interval}
+\begin{proof}[Proof of Theorem~\ref{t:relative}, part 3]
+For arbitrary real weights the existence argument below uses
+only the availability of the indicated cuts and finite quotients.
+Choose them by existence and omit the oracle assertions. For the
+effective version assume henceforth that the weights are rational.
+The lower endpoint uses $G$. Fix $x_0<x\le x_1$ and a set
+$Z$ computing $x$, given by rational approximations with
+prescribed error. We construct the group with word problem
+of the degree of $Z$. Repeat the following procedure on the
+current arrow, again denoted $G\to B$, maintaining
+$\rho(G)<x\le\rho(B)$. Normalize the radius coordinate affinely
+so that the current endpoints have coordinates $0,1$.
+
+At stage $n\ge1$ replace $B$ by $B'=B\vee E_n$, with
+$E_n$ a finite quotient of the current $G$ injective on its
+radius-$n$ ball. Use the effective search to choose a chain
+\[
+             G\longrightarrow A\longrightarrow D
+                \longrightarrow V\longrightarrow B'
+\]
+whose three internal coordinates lie respectively in
+$(1/4,1/3)$, $(5/12,1/2)$ and $(7/12,2/3)$.
+Find a word $u$ trivial in $A$ and nontrivial in $G$, and a
+word $v$ trivial in $D$ and nontrivial in $A$. These searches
+terminate by strictness. Choose finite quotients $U$ of $G$
+and $W$ of $A$ detecting $u$ and $v$ respectively.
+
+The word $u$ will distinguish the left branch from the two right
+branches. On a right branch the word $v$ will distinguish the two
+possible bits. We need both right branches to be available whenever
+we choose to encode a bit. This is why the comparison below uses
+$D$ rather than $A$ for the right-hand test.
+
+Use the following three possible next arrows.
+\[
+\begin{array}{c|c|c}
+\text{choice} &\text{next arrow}& \text{permanent word tests}\\ \hline
+\text{left} & G\to V\vee U & u\ne1\\
+\text{right, bit }0 & A\to B'\vee W & u=1,\quad v\ne1\\
+\text{right, bit }1 & D\to B' & u=1,\quad v=1
+\end{array}
+\]
+Each join is taken from the source of its row. The added finite
+factor preserves the upper radius. All upper groups still map
+onto $B'$ and all lower groups are quotients of the preceding
+lower group. The right column follows by testing nonidentity
+in the upper group and identity in the lower group.
+
+Dovetail the strict tests $x<\rho(V)$ and $x>\rho(D)$.
+At least one succeeds. In the first case take the left arrow,
+in the second take the right arrow specified by the next unused
+bit of $Z$, with a fixed tie rule. Each successor has width
+at most three quarters of the old one, and the lower radius
+remains strictly below $x$. 
+
+\paragraph{Decoding.}
+After $n$ steps the width is at most $(3/4)^n$ times the initial
+width. At a left step the lower endpoint stays fixed. Thus a final
+infinite string of left steps would trap $x$ at that lower endpoint,
+contrary to the strict lower inequality. In particular every input
+bit is eventually used.
+
+The lower union quotient has radius $x$ as before. Every
+successive group still maps onto $E_n$ after stage $n$, so
+the word tests of length at most $n$ in its starting source
+are final. This proves residual finiteness of the limit and
+computes the word problem from $Z$. Conversely all auxiliary
+choices before the two comparisons may be recomputed from
+the current arrow alone. The word problem reads the row
+using $u,v$ and thereby recovers the next arrow and every
+bit of $Z$. This proves the reverse reduction. In particular
+taking $Z$ of the degree of $x$ gives the equality assertion.
+\end{proof}

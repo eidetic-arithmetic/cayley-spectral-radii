@@ -1,0 +1,16 @@
+name: Verify paper and formalization
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/verify.sh --checks-only
+      - name: Install elan
+        run: sudo apt-get update && sudo apt-get install -y elan
+      - run: bash scripts/verify.sh
